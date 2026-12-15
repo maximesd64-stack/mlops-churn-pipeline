@@ -1,0 +1,22 @@
+# Pipeline configuration. Every value has a default in churn/config.py.
+
+model_name = "churn"
+artifacts_dir = "artifacts"
+# A new version replaces production only if its test ROC-AUC is at most
+# this much below the current production model.
+promotion_tolerance = 0.005
+
+[data]
+n_rows = 20000
+seed = 42
+
+[train]
+test_size = 0.2
+cv_folds = 5
+seed = 42
+models = ["logistic_regression", "random_forest", "hist_gradient_boosting"]
+
+[cost]
+# Business costs used to pick the decision threshold (euros).
+false_negative = 300.0  # a churner we did not contact: lost yearly margin
+false_positive = 40.0   # a retention offer sent to a customer who would have stayed
